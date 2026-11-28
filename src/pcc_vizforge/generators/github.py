@@ -213,7 +213,7 @@ class GitHubGenerator(BaseGenerator[GitHubParams]):
         rng = make_rng(np.random.SeedSequence(root, spawn_key=(1,)))
         ref = datetime.fromisoformat(str(p.reference_date))
         dates = pd.date_range(ref - timedelta(days=n_days), periods=n_days, freq="D")
-        dow = dates.dayofweek.to_numpy()
+        dow = dates.day_of_week.to_numpy()
         i = np.arange(n_days)
         weekend = np.where(dow >= 5, 0.3, 1.0)
         seasonal = 0.8 + 0.4 * np.sin(2 * np.pi * i / 365.25)

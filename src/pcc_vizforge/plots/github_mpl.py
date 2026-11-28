@@ -183,6 +183,7 @@ class GitHubMatplotlibPlot:
             "activity_score",
         ]
         corr_matrix = data[correlation_cols].corr()
+        corr_values = corr_matrix.to_numpy(dtype=float)
 
         im = ax1.imshow(
             corr_matrix, cmap="pcc_diverging", aspect="auto", vmin=-1, vmax=1
@@ -198,7 +199,7 @@ class GitHubMatplotlibPlot:
                 ax1.text(
                     j,
                     i,
-                    f"{corr_matrix.iloc[i, j]:.2f}",
+                    f"{corr_values[i, j]:.2f}",
                     ha="center",
                     va="center",
                     color="black",
