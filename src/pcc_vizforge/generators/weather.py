@@ -194,7 +194,7 @@ class WeatherGenerator(BaseGenerator[WeatherParams]):
         dates = pd.date_range(
             datetime.fromisoformat(str(p.start_date)), periods=n, freq="D"
         )
-        doy = dates.dayofyear.to_numpy()
+        doy = dates.day_of_year.to_numpy()
         t = np.arange(n, dtype=float)
 
         # --- precipitation occurrence: 2-state Markov chain --------------- #

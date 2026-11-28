@@ -367,7 +367,7 @@ class EarthquakeGenerator(BaseGenerator[EarthquakeParams]):
             }
         )
         df["is_aftershock"] = df["generation"] > 0
-        df["day_of_year"] = df["timestamp"].dt.dayofyear
+        df["day_of_year"] = df["timestamp"].dt.day_of_year
         df["hour"] = df["timestamp"].dt.hour
         df["magnitude_category"] = self._classify(
             df["magnitude"].to_numpy(), MAGNITUDE_CLASSES
