@@ -190,3 +190,7 @@ generates APA and BibTeX from that file.
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
+
+---
+
+If this was useful, a star helps others find it.
